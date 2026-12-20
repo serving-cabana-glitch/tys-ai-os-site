@@ -1,10 +1,51 @@
-:root { color-scheme: light dark; --ink: #1c1e24; --soft: #565b66; --bg: #f7f7f9; --line: #dfe1e7; }
-@media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --soft: #a9afba; --bg: #16171c; --line: #30323a; } }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; }
-main { max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem; }
-h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .5rem; }
-h2 { font-size: 1.15rem; margin: 2rem 0 .25rem; }
-p, li { color: var(--ink); }
-.soft, footer { color: var(--soft); }
-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-a { color: inherit; }
+/* Lil' Ty values, copied from the OS (src/renderer/src/styles/theme.css). Keep them in step with it. */
+:root {
+  color-scheme: light dark;
+  --accent: #2f6fed;
+  --text: #111318;
+  --text-2: #434955;
+  --stage: #fdfdfe;
+  --hairline: rgba(17, 24, 39, 0.09);
+  --accent-text: color-mix(in srgb, var(--accent) 70%, var(--text));
+  --focus-ring: color-mix(in srgb, var(--accent) 75%, transparent);
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-7: 32px; --s-8: 48px;
+  --r-xs: 4px;
+  /* Reading size for a public page: the title-s size at reading weight. */
+  --t-read-size: 16px; --t-read-lh: 26px;
+  --t-title-size: 20px; --t-title-lh: 26px; --t-title-track: -0.01em;
+  --t-display-size: 34px; --t-display-lh: 40px; --t-display-track: -0.022em;
+  --fw-regular: 400; --fw-strong: 600;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #4b88f6;
+    --text: #f2f3f5;
+    --text-2: #d0d4db;
+    --stage: #222329;
+    --hairline: rgba(255, 255, 255, 0.085);
+  }
+}
+body {
+  margin: 0;
+  background: var(--stage);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--t-read-size);
+  line-height: var(--t-read-lh);
+  font-weight: var(--fw-regular);
+}
+main { max-width: 42rem; margin: 0 auto; padding: var(--s-8) var(--s-5); }
+h1, h2 { font-family: var(--font-display); font-weight: var(--fw-strong); }
+h1 { font-size: var(--t-display-size); line-height: var(--t-display-lh); letter-spacing: var(--t-display-track); margin: 0 0 var(--s-2); }
+h2 { font-size: var(--t-title-size); line-height: var(--t-title-lh); letter-spacing: var(--t-title-track); margin: var(--s-7) 0 var(--s-2); }
+p, ul { margin: 0 0 var(--s-3); }
+ul { padding-left: var(--s-6); }
+li + li { margin-top: var(--s-2); }
+strong { font-weight: var(--fw-strong); }
+.soft, footer { color: var(--text-2); }
+footer { margin-top: var(--s-8); padding-top: var(--s-4); border-top: 1px solid var(--hairline); }
+a { color: var(--accent-text); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-xs); }
